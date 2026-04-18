@@ -11,7 +11,6 @@
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
         h1, h2, .brand { font-family: 'Syncopate', sans-serif; }
         
-        /* Fixed Game Visibility */
         canvas { 
             display: block; 
             margin: 0 auto; 
@@ -19,12 +18,24 @@
             background: #050505;
             border: 1px solid #333;
         }
+
+        /* Logo Glow Effect */
+        .logo-container:hover img {
+            filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.8));
+            transform: scale(1.05);
+        }
     </style>
 </head>
 <body class="bg-[#050505] text-white antialiased">
 
     <nav class="flex justify-between items-center p-6 border-b border-red-900/30 sticky top-0 bg-black/90 backdrop-blur-md z-50">
-        <div class="brand text-xl font-bold tracking-[0.4em] uppercase">SPECTRE <span class="text-red-600">STUDIO</span></div>
+        <div class="flex items-center space-x-4 logo-container">
+            <img src="imp.png" alt="Spectre Logo" class="h-10 w-auto transition-all duration-300">
+            <div class="brand text-xl font-bold tracking-[0.4em] uppercase">
+                SPECTRE <span class="text-red-600">STUDIO</span>
+            </div>
+        </div>
+
         <div class="hidden md:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.3em]">
             <a href="#about" class="hover:text-red-600 transition">Origin</a>
             <a href="#services" class="hover:text-red-600 transition">Sectors</a>
@@ -78,7 +89,7 @@
         </div>
     </section>
 
-    <section id="about" class="container mx-auto px-6 py-32 grid md:grid-cols-2 gap-20 items-center">
+    <section id="about" class="container mx-auto px-6 py-32 grid md:grid-cols-2 gap-20 items-center border-b border-white/5">
         <div>
             <h2 class="text-red-600 font-mono text-xs tracking-[0.3em] uppercase mb-4">The Mission</h2>
             <p class="text-3xl font-bold leading-tight uppercase tracking-tighter">To blur the line between plastic and reality through cinematic precision.</p>
@@ -89,7 +100,7 @@
         </div>
     </section>
 
-    <section id="game" class="bg-[#0a0a0a] py-32 border-t border-white/5">
+    <section id="game" class="bg-[#0a0a0a] py-32">
         <div class="container mx-auto px-6 text-center">
             <h2 class="text-4xl font-bold mb-4 tracking-tighter uppercase text-red-600 italic">Spectre Interface</h2>
             <p class="mb-12 text-zinc-600 text-sm uppercase tracking-[0.4em]">Catch the ⭐ Data Cores | Avoid the ☁️ Static</p>
@@ -129,7 +140,6 @@
         let score = 0;
         let gameActive = true;
 
-        // Player (Red Saber/Lens)
         const player = {
             x: canvas.width / 2 - 25,
             y: canvas.height - 60,
@@ -156,7 +166,6 @@
 
             items.forEach((item, index) => {
                 item.y += item.speed;
-
                 if (item.y + item.size > player.y && 
                     item.x < player.x + player.w && 
                     item.x + item.size > player.x) {
@@ -177,14 +186,12 @@
             ctx.fillStyle = "#050505";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Draw Player with "Glow"
             ctx.shadowBlur = 15;
             ctx.shadowColor = "#dc2626";
             ctx.fillStyle = player.color;
             ctx.fillRect(player.x, player.y, player.w, player.h);
             ctx.shadowBlur = 0;
 
-            // Draw Items
             items.forEach(item => {
                 ctx.font = "20px Arial";
                 ctx.fillText(item.type === 'moment' ? '⭐' : '☁️', item.x, item.y);
@@ -196,9 +203,7 @@
 
         window.addEventListener('mousemove', (e) => {
             const rect = canvas.getBoundingClientRect();
-            const mouseX = e.clientX - rect.left;
-            player.x = mouseX - player.w / 2;
-            
+            player.x = (e.clientX - rect.left) - player.w / 2;
             if (player.x < 0) player.x = 0;
             if (player.x > canvas.width - player.w) player.x = canvas.width - player.w;
         });
