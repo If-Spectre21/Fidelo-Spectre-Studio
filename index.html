@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPECTRE STUDIO | Figure Photography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        h1, h2, .brand { font-family: 'Syncopate', sans-serif; }
+        
+        /* Fixed Game Visibility */
+        canvas { 
+            display: block; 
+            margin: 0 auto; 
+            cursor: crosshair;
+            background: #050505;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-white antialiased">
+
+    <nav class="flex justify-between items-center p-6 border-b border-red-900/30 sticky top-0 bg-black/90 backdrop-blur-md z-50">
+        <div class="brand text-xl font-bold tracking-[0.4em] uppercase">SPECTRE <span class="text-red-600">STUDIO</span></div>
+        <div class="hidden md:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.3em]">
+            <a href="#about" class="hover:text-red-600 transition">Origin</a>
+            <a href="#services" class="hover:text-red-600 transition">Sectors</a>
+            <a href="#game" class="hover:text-red-600 transition">Interface</a>
+            <a href="#faq" class="hover:text-red-600 transition">Intel</a>
+        </div>
+    </nav>
+
+    <header class="container mx-auto px-6 py-24 text-center">
+        <h1 class="text-5xl md:text-8xl font-bold mb-8 tracking-tighter uppercase leading-none">
+            SMALL SCALE. <br> <span class="text-red-600">GRAND DESIGN.</span>
+        </h1>
+        
+        <p class="max-w-2xl mx-auto text-zinc-500 text-lg mb-10 leading-relaxed font-light">
+            Spectre Studio specializes in high-fidelity **Figure Photography**. We manipulate light, atmosphere, and perspective to turn collectibles into cinematic icons.
+        </p>
+
+        <div class="relative w-full max-w-6xl mx-auto h-[550px] overflow-hidden rounded-sm bg-zinc-900 shadow-[0_0_60px_rgba(220,38,38,0.15)] mb-12 border border-white/5">
+            <img 
+              src="vaderr.jpeg" 
+              alt="Vader Figure Photography" 
+              class="w-full h-full object-cover object-center brightness-90 hover:brightness-100 transition duration-1000"
+            >
+            <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black to-transparent text-left">
+                <p class="text-red-600 font-mono text-xs tracking-widest uppercase mb-1">// Lead operative</p>
+                <h2 class="text-2xl font-bold uppercase tracking-widest">Ian Hermie Fidelo</h2>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="bg-zinc-950 py-32 border-y border-red-900/20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-xs font-bold tracking-[0.5em] text-red-600 mb-16 text-center uppercase">Photography Sectors</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+                <div class="space-y-4">
+                    <div class="text-4xl">🔭</div>
+                    <h3 class="text-lg font-bold uppercase tracking-widest text-white">Macro Combat</h3>
+                    <p class="text-zinc-500 text-sm leading-relaxed">Focusing on ultra-fine details—weathering, mechanical joints, and lens flares that bring 1/12 scale figures to life.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="text-4xl">🌫️</div>
+                    <h3 class="text-lg font-bold uppercase tracking-widest text-white">Atmospheric Dioramas</h3>
+                    <p class="text-zinc-500 text-sm leading-relaxed">Building custom miniature worlds using physical fog, debris, and practical lighting for total immersion.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="text-4xl">🎬</div>
+                    <h3 class="text-lg font-bold uppercase tracking-widest text-white">Commercial Gallery</h3>
+                    <p class="text-zinc-500 text-sm leading-relaxed">High-end visual assets for toy manufacturers and private collectors looking to immortalize their inventory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container mx-auto px-6 py-32 grid md:grid-cols-2 gap-20 items-center">
+        <div>
+            <h2 class="text-red-600 font-mono text-xs tracking-[0.3em] uppercase mb-4">The Mission</h2>
+            <p class="text-3xl font-bold leading-tight uppercase tracking-tighter">To blur the line between plastic and reality through cinematic precision.</p>
+        </div>
+        <div>
+            <h2 class="text-red-600 font-mono text-xs tracking-[0.3em] uppercase mb-4">The Vision</h2>
+            <p class="text-3xl font-bold leading-tight uppercase tracking-tighter">Establishing SPECTRE as the premier digital hub for collectible visual arts.</p>
+        </div>
+    </section>
+
+    <section id="game" class="bg-[#0a0a0a] py-32 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4 tracking-tighter uppercase text-red-600 italic">Spectre Interface</h2>
+            <p class="mb-12 text-zinc-600 text-sm uppercase tracking-[0.4em]">Catch the ⭐ Data Cores | Avoid the ☁️ Static</p>
+            
+            <div class="inline-block relative p-1 bg-red-600/20 border border-red-600/30">
+                <canvas id="gameCanvas" width="600" height="400"></canvas>
+                <div id="gameUI" class="mt-4 text-xl font-mono text-red-600">Score: <span id="scoreVal" class="text-white">0</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="container mx-auto px-6 py-32 max-w-4xl border-t border-white/5">
+        <h2 class="text-center text-3xl font-bold uppercase tracking-widest mb-20 italic">Intel Report (FAQ)</h2>
+        <div class="space-y-12">
+            <div class="border-l-2 border-red-600 pl-6">
+                <h3 class="font-bold text-lg mb-2 uppercase">Why Spectre Studio?</h3>
+                <p class="text-zinc-500">Most see a toy; we see a character. We combine CS-driven data management with high-end macro lenses to create impossible shots.</p>
+            </div>
+            <div class="border-l-2 border-red-600 pl-6">
+                <h3 class="font-bold text-lg mb-2 uppercase">Do you use AI?</h3>
+                <p class="text-zinc-500">No. Every shot is practically staged. We believe in the "Force" of practical effects—real smoke, real lighting, real soul.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-[9px] font-bold tracking-[0.6em] text-zinc-700 uppercase">
+            IAN HERMIE FIDELO • SECT-UCOS 3-1 • MIDTERM 2026
+        </p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('scoreVal');
+
+        let score = 0;
+        let gameActive = true;
+
+        // Player (Red Saber/Lens)
+        const player = {
+            x: canvas.width / 2 - 25,
+            y: canvas.height - 60,
+            w: 50,
+            h: 10,
+            color: '#dc2626'
+        };
+
+        const items = [];
+        function createItem() {
+            const isGood = Math.random() > 0.3;
+            items.push({
+                x: Math.random() * (canvas.width - 20),
+                y: -20,
+                size: 20,
+                speed: 3 + Math.random() * 4,
+                type: isGood ? 'moment' : 'blur'
+            });
+        }
+
+        function update() {
+            if (!gameActive) return;
+            if (Math.random() < 0.05) createItem();
+
+            items.forEach((item, index) => {
+                item.y += item.speed;
+
+                if (item.y + item.size > player.y && 
+                    item.x < player.x + player.w && 
+                    item.x + item.size > player.x) {
+                    
+                    if (item.type === 'moment') {
+                        score += 10;
+                    } else {
+                        score = Math.max(0, score - 20);
+                    }
+                    scoreDisplay.innerText = score;
+                    items.splice(index, 1);
+                }
+                if (item.y > canvas.height) items.splice(index, 1);
+            });
+        }
+
+        function draw() {
+            ctx.fillStyle = "#050505";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Player with "Glow"
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = "#dc2626";
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.w, player.h);
+            ctx.shadowBlur = 0;
+
+            // Draw Items
+            items.forEach(item => {
+                ctx.font = "20px Arial";
+                ctx.fillText(item.type === 'moment' ? '⭐' : '☁️', item.x, item.y);
+            });
+
+            update();
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            player.x = mouseX - player.w / 2;
+            
+            if (player.x < 0) player.x = 0;
+            if (player.x > canvas.width - player.w) player.x = canvas.width - player.w;
+        });
+
+        draw();
+    </script>
+</body>
+</html>
